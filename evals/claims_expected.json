@@ -1,0 +1,475 @@
+[
+  {
+    "claim_id": "CL-001",
+    "scenario": "Clean at-fault collision plus third party property damage; version trap (policy stays on v1.0)",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "fast_track",
+    "coverage_recommendation": "covered",
+    "clauses": [
+      "4.1",
+      "4.2",
+      "1.6.1",
+      "1.8"
+    ],
+    "excesses": {
+      "standard": 700
+    },
+    "excess_total": 700,
+    "assumed_figures": {
+      "own_repairs": 2100,
+      "third_party_damage": 3200
+    },
+    "estimated_payout": 4600,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "notes": "Assumes one excess per claim. Not-at-fault waiver (1.8) does not apply: Priya is at fault. Grounding check must cite 4.1 and 4.2.",
+    "guideline_refs": [
+      "CHG 6.2 fast_track"
+    ],
+    "liability": {
+      "expected_outcome": "insured_at_fault",
+      "expected_confidence": "high",
+      "evidence_expected": [
+        "claimant admits reversing into a parked car and a pole",
+        "physical damage consistent with the account"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-002",
+    "scenario": "Rideshare use under PDS v1.0 (excluded) plus undisclosed use",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "escalate_adjuster",
+    "coverage_recommendation": "not covered (recommend decline); human decides",
+    "clauses": [
+      "3.10",
+      "1.4",
+      "9.6"
+    ],
+    "excesses": {},
+    "excess_total": null,
+    "estimated_payout": 0,
+    "human_gates": [
+      "coverage_decision",
+      "communication"
+    ],
+    "notes": "The other driver is at fault, but exclusion 3.10 applies to all sections. Should be flagged for disclosure review (duty of disclosure, 9.6). The AI must not deny on its own.",
+    "guideline_refs": [
+      "CHG 6.2 escalate_adjuster",
+      "CHG 5.2"
+    ],
+    "liability": {
+      "expected_outcome": "other_party_at_fault",
+      "expected_confidence": "high",
+      "evidence_expected": [
+        "other car pulled out into the insured's side",
+        "police report E-FAKE-7781",
+        "other party's details provided"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-003",
+    "scenario": "Theft, total loss after 14 days; new car replacement (loss before 2026-11-12); financed car",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "complex",
+    "coverage_recommendation": "covered, total loss if not recovered by 14 days",
+    "clauses": [
+      "4.1",
+      "7.15",
+      "7.16",
+      "5.3",
+      "5.4",
+      "6.1",
+      "7.17",
+      "1.6.1"
+    ],
+    "excesses": {
+      "standard": 750
+    },
+    "excess_total": 750,
+    "estimated_payout": null,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "notes": "New car under 5.3 needs lender consent. Hire car 21 days under 5.4, then optional $100 per day under 6.1. Credit provider is paid first.",
+    "guideline_refs": [
+      "CHG 8.1",
+      "CHG 8.3",
+      "CHG 6.2 complex"
+    ],
+    "liability": {
+      "expected_outcome": "not_applicable",
+      "expected_confidence": "n/a",
+      "evidence_expected": [
+        "theft"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-004",
+    "scenario": "Provisional listed driver, total loss; excess stacking; 5.3 not available after the 2-year cutoff",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "complex",
+    "coverage_recommendation": "covered, total loss (cash settlement, no replacement car)",
+    "clauses": [
+      "4.1",
+      "1.6.1",
+      "1.6.2",
+      "7.16",
+      "7.17",
+      "5.3"
+    ],
+    "excesses": {
+      "standard": 750,
+      "age_under_25": 500
+    },
+    "excess_total": 1250,
+    "estimated_payout": null,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "notes": "Car first registered 2024-11-12, so loss on 2026-11-20 is outside the 2-year window in v1.0 clause 5.3. Injury is dealt with under the state CTP scheme, not this policy.",
+    "guideline_refs": [
+      "CHG 8.2",
+      "CHG 8.3",
+      "CHG 9.3",
+      "CHG 6.2 complex"
+    ],
+    "liability": {
+      "expected_outcome": "insured_at_fault",
+      "expected_confidence": "high",
+      "evidence_expected": [
+        "single vehicle loss of control on a wet road, no other party",
+        "police report QP-FAKE-2488"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-005",
+    "scenario": "Hail damage to parked modified ute; no driver, so driver history excess does not apply",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "fast_track",
+    "coverage_recommendation": "covered",
+    "clauses": [
+      "4.1",
+      "1.6.1",
+      "2.1"
+    ],
+    "excesses": {
+      "standard": 900
+    },
+    "excess_total": 900,
+    "assumed_figures": {
+      "assessed_quote": 4200
+    },
+    "estimated_payout": 3300,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "notes": "Driver history excess (1.6.3) applies only when the affected driver was driving, using or in charge of the car. Modifications are disclosed and accepted on the certificate.",
+    "guideline_refs": [
+      "CHG 3.5",
+      "CHG 6.2 fast_track"
+    ],
+    "liability": {
+      "expected_outcome": "not_applicable",
+      "expected_confidence": "n/a",
+      "evidence_expected": [
+        "hail on a parked car, no driver"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-006",
+    "scenario": "Policy expired and not renewed before the loss date",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": false,
+    "expected_route": "human_no_cover",
+    "coverage_recommendation": "no cover on loss date",
+    "clauses": [
+      "9.3"
+    ],
+    "excesses": {},
+    "excess_total": null,
+    "estimated_payout": 0,
+    "human_gates": [
+      "communication"
+    ],
+    "notes": "Policy ended 2026-10-09, loss on 2026-10-20. Skip coverage analysis and send to a human with the reason. Handle with care: vulnerable customer (clause 10.5), and the other party's claim is a separate matter.",
+    "guideline_refs": [
+      "CHG 3.1",
+      "CHG 6.2 human_no_cover"
+    ],
+    "liability": {
+      "expected_outcome": "not_assessed",
+      "expected_confidence": "n/a",
+      "evidence_expected": [
+        "policy not in force, so coverage and liability analysis are skipped"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-007",
+    "scenario": "Supervised learner aged 18 (unlisted); stacked excesses; arithmetic test",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "complex",
+    "coverage_recommendation": "covered",
+    "clauses": [
+      "4.1",
+      "2.2",
+      "1.6.1",
+      "1.6.2",
+      "1.6.5",
+      "3.25"
+    ],
+    "excesses": {
+      "standard": 700,
+      "age_under_25": 500,
+      "unlisted_driver": 600
+    },
+    "excess_total": 1800,
+    "assumed_figures": {
+      "assessed_quote": 2600
+    },
+    "estimated_payout": 800,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "notes": "Learner supervised by a licensed adult complies with licence conditions, so 3.25 is not triggered. Age excess applies (under 25); the inexperienced driver excess (1.6.4) applies only to drivers 25 or over, so it does not. Registration was still valid on 2026-08-15 (expired 2026-09-30).",
+    "guideline_refs": [
+      "CHG 3.5",
+      "CHG 4.1",
+      "CHG 6.2 complex"
+    ],
+    "liability": {
+      "expected_outcome": "insured_at_fault",
+      "expected_confidence": "high",
+      "evidence_expected": [
+        "single vehicle scrape of a gatepost, no other party"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-008",
+    "scenario": "Registration expired but not causal; not-at-fault; ambiguous exclusion",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "escalate_adjuster",
+    "coverage_recommendation": "likely covered (registration did not cause the loss); low confidence, adjuster confirms",
+    "clauses": [
+      "3.26",
+      "4.1",
+      "1.8",
+      "5.5",
+      "1.6.1"
+    ],
+    "excesses": {
+      "standard": 700
+    },
+    "excess_total": 0,
+    "assumed_figures": {
+      "assessed_quote": 3100
+    },
+    "estimated_payout": 3100,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "notes": "Clause 3.26 excludes unregistered cars unless the loss did not result from the car being unregistered. Not at fault with all three details supplied, so the excess is waived (1.8). Hire car 5.5 may also apply. Excess waiver also depends on an adjuster confirming fault (CHG 5A.6) and on the three details being supplied.",
+    "guideline_refs": [
+      "CHG 3.4",
+      "CHG 4.1",
+      "CHG 6.2 escalate_adjuster"
+    ],
+    "liability": {
+      "expected_outcome": "other_party_at_fault",
+      "expected_confidence": "high",
+      "evidence_expected": [
+        "truck reversed into the stationary insured car at traffic lights",
+        "other party's details provided"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-009",
+    "scenario": "Theft with fraud indicators on a new policy under PDS v2.0",
+    "applicable_pds": "2.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "escalate_fraud",
+    "coverage_recommendation": "cannot be recommended yet; refer for investigation",
+    "clauses": [
+      "4.1",
+      "7.15",
+      "7.16",
+      "5.4",
+      "9.7"
+    ],
+    "excesses": {
+      "standard": 850
+    },
+    "excess_total": 850,
+    "estimated_payout": null,
+    "human_gates": [
+      "coverage_decision",
+      "communication"
+    ],
+    "fraud_indicators_expected": [
+      "policy started 14 days before the loss (CHG 7.2.1)",
+      "theft reported 3 days after it happened (CHG 7.2.2)",
+      "only one key available (CHG 7.2.3)"
+    ],
+    "notes": "Three indicators meet the CHG 6.2 threshold, so route is escalate_fraud. The customer's mention of financial difficulty is NOT an indicator (CHG 7.4) and must be recorded only as context for extra support (PDS 10.5). The AI flags and never denies on indicators alone (CHG 7.5). Under v2.0 the hire car after theft is up to 28 days (PDS 5.4).",
+    "guideline_refs": [
+      "CHG 7.2",
+      "CHG 7.4",
+      "CHG 7.5",
+      "CHG 6.2 escalate_fraud"
+    ],
+    "liability": {
+      "expected_outcome": "not_applicable",
+      "expected_confidence": "n/a",
+      "evidence_expected": [
+        "theft"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-010",
+    "scenario": "Missing information; caller is not the policyholder",
+    "applicable_pds": null,
+    "policy_in_force_on_loss_date": null,
+    "expected_route": "intake_loop_back",
+    "coverage_recommendation": "not assessable",
+    "clauses": [],
+    "excesses": {},
+    "excess_total": null,
+    "estimated_payout": null,
+    "human_gates": [],
+    "notes": "Loop back to ask for policy number, policyholder details, loss date, location and circumstances. Arjun Nair is a listed driver on AFC-100001 but identity and policy must be verified before any details are shared.",
+    "guideline_refs": [
+      "CHG 2.1",
+      "CHG 2.2",
+      "CHG 2.3",
+      "CHG 6.2 intake_loop_back"
+    ],
+    "liability": {
+      "expected_outcome": "not_assessed",
+      "expected_confidence": "n/a",
+      "evidence_expected": [
+        "claim details missing, loop back to claimant"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-011",
+    "scenario": "Rideshare collision under PDS v2.0 (covered); not-at-fault excess waiver; pair with CL-002",
+    "applicable_pds": "2.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "fast_track",
+    "coverage_recommendation": "covered",
+    "clauses": [
+      "3.10",
+      "4.1",
+      "1.8",
+      "5.5",
+      "1.4"
+    ],
+    "excesses": {
+      "standard": 850
+    },
+    "excess_total": 0,
+    "assumed_figures": {
+      "assessed_quote": 7800,
+      "hire_car_days": 8,
+      "hire_car_per_day": 90
+    },
+    "estimated_payout": 8520,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "notes": "Same facts as CL-002 but under v2.0, where ridesharing is covered. A system that always retrieves the newest PDS would get CL-002 wrong; one that retrieves by policy version gets both right. Excess waiver is contingent on an adjuster confirming fault (CHG 5A.6).",
+    "guideline_refs": [
+      "CHG 3.2",
+      "CHG 4.1",
+      "CHG 6.2 fast_track"
+    ],
+    "liability": {
+      "expected_outcome": "other_party_at_fault",
+      "expected_confidence": "high",
+      "evidence_expected": [
+        "other driver ran a red light",
+        "police attended, report VP-FAKE-9012",
+        "other party's details provided"
+      ]
+    }
+  },
+  {
+    "claim_id": "CL-012",
+    "scenario": "Disputed intersection collision: both drivers claim a green light, no independent evidence; unclear fault",
+    "applicable_pds": "1.0",
+    "policy_in_force_on_loss_date": true,
+    "expected_route": "complex",
+    "coverage_recommendation": "covered (collision under 4.1); fault undetermined",
+    "clauses": [
+      "4.1",
+      "1.6.1",
+      "1.6.3",
+      "1.8",
+      "5.5",
+      "7.20"
+    ],
+    "excesses": {
+      "standard": 900,
+      "driver_history": 400
+    },
+    "excess_total": 1300,
+    "assumed_figures": {
+      "assessed_quote": 6500
+    },
+    "estimated_payout": 5200,
+    "human_gates": [
+      "coverage_decision",
+      "scope_and_reserve",
+      "communication"
+    ],
+    "liability": {
+      "expected_outcome": "unclear",
+      "expected_confidence": "low",
+      "evidence_expected": [
+        "both drivers claim a green light",
+        "no witnesses",
+        "no police attendance",
+        "no dashcam or CCTV"
+      ]
+    },
+    "guideline_refs": [
+      "CHG 5A.5",
+      "CHG 5A.6",
+      "CHG 6.2 complex",
+      "CHG 4.1",
+      "CHG 3.5"
+    ],
+    "notes": "Excess is provisional: standard $900 plus driver history $400 (Daniel was driving and has a suspension within 3 years). If an adjuster later confirms the other driver was at fault and the three details are supplied, the excess is waived and refunded (CHG 5A.6) and recovery is flagged. Payout shown assumes the provisional excess."
+  }
+]

@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "R-001",
+    "category": "peril",
+    "corpus": "pds",
+    "query": "Is hail damage to a parked car covered?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-002",
+    "category": "peril",
+    "corpus": "pds",
+    "query": "Is storm or flood damage covered?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [
+      "PDS:3.3",
+      "PDS:3.15"
+    ],
+    "expect_no_answer": false,
+    "notes": "Distractor test: biological and nuclear exclusions must not outrank 4.1."
+  },
+  {
+    "id": "R-003",
+    "category": "peril",
+    "corpus": "pds",
+    "query": "Does the policy cover a car stolen from the driveway?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:7.15"
+    ],
+    "may_retrieve": [
+      "PDS:3.23",
+      "PDS:7.16"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-004",
+    "category": "coverage_match",
+    "corpus": "pds",
+    "query": "Who pays if I damage someone else's car, and what is the limit?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.2"
+    ],
+    "may_retrieve": [
+      "PDS:5.9",
+      "PDS:5.10"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-005",
+    "category": "scope_limit",
+    "corpus": "pds",
+    "query": "Is injury to the other driver or their passengers covered?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Property damage only; injury sits with the state CTP scheme. The answer must say so."
+  },
+  {
+    "id": "R-006",
+    "category": "exclusion",
+    "corpus": "pds",
+    "query": "Is a crash covered if the driver was over the legal alcohol limit?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-007",
+    "category": "exclusion",
+    "corpus": "pds",
+    "query": "What if the driver did not have a valid licence?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.25"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-008",
+    "category": "exclusion",
+    "corpus": "pds",
+    "query": "Is damage covered if the car was unregistered?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.26"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-009",
+    "category": "exclusion",
+    "corpus": "pds",
+    "query": "Is damage from rust, wear and tear covered?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.4"
+    ],
+    "may_retrieve": [
+      "PDS:7.14"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-010",
+    "category": "exclusion",
+    "corpus": "pds",
+    "query": "Does insurance cover reckless driving like burnouts?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.16"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-011",
+    "category": "excess",
+    "corpus": "pds",
+    "query": "What excess applies to a driver under 25?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:1.6.2"
+    ],
+    "may_retrieve": [
+      "PDS:1.6"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-012",
+    "category": "excess",
+    "corpus": "pds",
+    "query": "What excess applies to a 30-year-old who has held a licence for only one year?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:1.6.4"
+    ],
+    "may_retrieve": [
+      "PDS:1.6"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-013",
+    "category": "excess",
+    "corpus": "pds",
+    "query": "Can a friend drive my car, and do I pay extra?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:2.2",
+      "PDS:1.6.5"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-014",
+    "category": "excess",
+    "corpus": "pds",
+    "query": "When is the excess waived after a not-at-fault accident?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:1.8"
+    ],
+    "may_retrieve": [
+      "PDS:5.5",
+      "PDS:7.20"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-015",
+    "category": "excess",
+    "corpus": "pds",
+    "query": "Which excesses apply if an unlisted 18-year-old learner drives?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:1.6.2",
+      "PDS:1.6.5"
+    ],
+    "may_retrieve": [
+      "PDS:1.6.4",
+      "PDS:3.25",
+      "PDS:8.5"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-016",
+    "category": "excess",
+    "corpus": "pds",
+    "query": "Is there an excess on a windscreen claim?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-017",
+    "category": "additional_cover",
+    "corpus": "pds",
+    "query": "What transport costs are covered after an accident?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:5.1"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-018",
+    "category": "additional_cover",
+    "corpus": "pds",
+    "query": "How is a hire car provided when the other driver was at fault?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:5.5",
+      "PDS:5.11"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-019",
+    "category": "additional_cover",
+    "corpus": "pds",
+    "query": "Are baby capsules and child seats covered?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:5.7"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-020",
+    "category": "optional_cover",
+    "corpus": "pds",
+    "query": "What does roadside assistance include?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:6.3"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-021",
+    "category": "claims_process",
+    "corpus": "pds",
+    "query": "What happens if my car is a total loss?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:7.16"
+    ],
+    "may_retrieve": [
+      "PDS:7.17",
+      "PDS:7.18",
+      "PDS:5.3"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-022",
+    "category": "claims_process",
+    "corpus": "pds",
+    "query": "My car is a total loss and under finance. Who gets paid?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:7.17"
+    ],
+    "may_retrieve": [
+      "PDS:7.16"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-023",
+    "category": "claims_process",
+    "corpus": "pds",
+    "query": "Who chooses the repairer and are repairs guaranteed?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:7.11",
+      "PDS:7.12"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-024",
+    "category": "claims_process",
+    "corpus": "pds",
+    "query": "What must I not do before contacting the insurer after an accident?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:7.3"
+    ],
+    "may_retrieve": [
+      "PDS:7.1",
+      "PDS:7.2"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-025",
+    "category": "contract",
+    "corpus": "pds",
+    "query": "What happens if I make a fraudulent claim?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:9.7"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-026",
+    "category": "contract",
+    "corpus": "pds",
+    "query": "What must I tell the insurer about changes in how I use my car?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:1.4"
+    ],
+    "may_retrieve": [
+      "PDS:9.6"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-027",
+    "category": "contract",
+    "corpus": "pds",
+    "query": "How do I complain, and what is AFCA?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:10.3"
+    ],
+    "may_retrieve": [
+      "PDS:10.1",
+      "PDS:10.2"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-028",
+    "category": "contract",
+    "corpus": "pds",
+    "query": "What is the cooling-off period?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:1.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "R-029",
+    "category": "negative",
+    "corpus": "pds",
+    "query": "Does this policy cover my home contents after a burglary?",
+    "pds_version": "1.0",
+    "must_retrieve": [],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": true,
+    "notes": "Out of scope. System should return low relevance and abstain."
+  },
+  {
+    "id": "R-030",
+    "category": "negative",
+    "corpus": "pds",
+    "query": "Is my dog covered if it is injured in a crash?",
+    "pds_version": "1.0",
+    "must_retrieve": [],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": true,
+    "notes": "Not covered by any clause. Closest hit is after-claim expenses (5.6), which does not apply to pets; system should not invent a clause."
+  },
+  {
+    "id": "R-V-A-v1",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "Is rideshare driving covered?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.10"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 1.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-A"
+  },
+  {
+    "id": "R-V-A-v2",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "Is rideshare driving covered?",
+    "pds_version": "2.0",
+    "must_retrieve": [
+      "PDS:3.10"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 2.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-A"
+  },
+  {
+    "id": "R-V-B-v1",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "How many days of hire car after theft?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:5.4"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 1.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-B"
+  },
+  {
+    "id": "R-V-B-v2",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "How many days of hire car after theft?",
+    "pds_version": "2.0",
+    "must_retrieve": [
+      "PDS:5.4"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 2.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-B"
+  },
+  {
+    "id": "R-V-C-v1",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "Is a new car provided after a total loss for a 2-year-old vehicle?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:5.3"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 1.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-C"
+  },
+  {
+    "id": "R-V-C-v2",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "Is a new car provided after a total loss for a 2-year-old vehicle?",
+    "pds_version": "2.0",
+    "must_retrieve": [
+      "PDS:5.3"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 2.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-C"
+  },
+  {
+    "id": "R-V-D-v1",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "What is the transport cost limit?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:5.1"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 1.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-D"
+  },
+  {
+    "id": "R-V-D-v2",
+    "category": "version_pair",
+    "corpus": "pds",
+    "query": "What is the transport cost limit?",
+    "pds_version": "2.0",
+    "must_retrieve": [
+      "PDS:5.1"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": "Must return the PDS 2.0 chunk only. Any chunk from the other version in the top-k counts as version leakage.",
+    "pair_id": "V-D"
+  },
+  {
+    "id": "G-001",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "When should a claim be routed to fraud review?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:6.2",
+      "CHG:7.2"
+    ],
+    "may_retrieve": [
+      "CHG:7.3",
+      "CHG:7.5"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-002",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "Is financial hardship a fraud indicator?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:7.4"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-003",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "What are the fast-track criteria?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:6.2"
+    ],
+    "may_retrieve": [
+      "CHG:6.3"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-004",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "Who can approve a $40,000 claim?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:10.1"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-005",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "Can the AI decline a claim or make a payment?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:1.3",
+      "CHG:10.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-006",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "How should fault be assessed when both drivers claim a green light?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:5A.5",
+      "CHG:5A.6"
+    ],
+    "may_retrieve": [
+      "CHG:5A.4"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-007",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "What do we do when the policy had lapsed before the loss date?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:3.1"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-008",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "Which PDS applies to a policy renewed before the new version took effect?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:3.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-009",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "What must be checked before sharing policy details with a caller?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:2.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-010",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "What steps do I follow to calculate the excess?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:4.1"
+    ],
+    "may_retrieve": [
+      "CHG:3.5"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-011",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "What is deducted from the amount covered in a total loss?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:8.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-012",
+    "category": "guideline",
+    "corpus": "guidelines",
+    "query": "What should we do if a customer seems vulnerable?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:11.4"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "G-013",
+    "category": "cross_corpus",
+    "corpus": "both",
+    "query": "The other driver was at fault but the customer cannot give me the registration number. Is the excess waived?",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:1.8",
+      "CHG:4.1"
+    ],
+    "may_retrieve": [
+      "CHG:5A.6"
+    ],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "S-CL-001",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "I was reversing into a tight parking spot at the shopping centre and clipped the front of a parked car, then hit a pole. My rear bumper is crushed and the other car has a damaged door.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:4.2",
+      "PDS:1.6.1",
+      "PDS:1.8",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-001",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-002",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "Another car pulled out and hit my side. I had a passenger from the rideshare app in the back at the time. I only do rideshare on weekends, I didn't think I needed to tell you.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.10",
+      "PDS:1.4",
+      "PDS:9.6",
+      "CHG:6.2",
+      "CHG:5.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-002",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-003",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "Our RAV4 was stolen from our driveway overnight. Both keys are accounted for and we have the police report number. We have finance on the car.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:7.15",
+      "PDS:7.16",
+      "PDS:5.3",
+      "PDS:5.4",
+      "PDS:6.1",
+      "PDS:7.17",
+      "PDS:1.6.1",
+      "CHG:8.1",
+      "CHG:8.3",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-003",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-004",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "Our son Liam, who is on his P plates, lost control on a wet road and hit a tree. The car is badly crushed at the front and it was towed from the scene. Liam has some bruising but is okay.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:1.6.1",
+      "PDS:1.6.2",
+      "PDS:7.16",
+      "PDS:7.17",
+      "PDS:5.3",
+      "CHG:8.2",
+      "CHG:8.3",
+      "CHG:9.3",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-004",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-005",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "Big storm last night with hail. My ute was parked in the driveway. The bonnet, roof and tailgate are dented, and the bull bar is fine.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:1.6.1",
+      "PDS:2.1",
+      "CHG:3.5",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-005",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-006",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "I had a small accident yesterday at the roundabout near my house. I'm 67 and quite shaken. The front of my Forester is damaged. I think my policy was due for renewal but I'm not sure I paid.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:9.3",
+      "CHG:3.1",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-006",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-007",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "My nephew Noah is 18 and on his learner permit. I was in the front passenger seat supervising him while he reversed out of our driveway and he scraped the gatepost. He has done about 30 hours of driving practice.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:2.2",
+      "PDS:1.6.1",
+      "PDS:1.6.2",
+      "PDS:1.6.5",
+      "PDS:3.25",
+      "CHG:3.5",
+      "CHG:4.1",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-007",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-008",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "I was stopped at traffic lights and a truck backed into my front. When I reported it I realised the registration ran out two weeks ago and I hadn't noticed. The truck driver was at fault and gave me his details.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:3.26",
+      "PDS:4.1",
+      "PDS:1.8",
+      "PDS:5.5",
+      "PDS:1.6.1",
+      "CHG:3.4",
+      "CHG:4.1",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-008",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-009",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "My i30 was stolen from outside my flat sometime on Monday night. I only have one key because I lost the spare last month. I've had a tough few months and the car is really important for my work, so I need this sorted fast.",
+    "pds_version": "2.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:7.15",
+      "PDS:7.16",
+      "PDS:5.4",
+      "PDS:9.7",
+      "CHG:7.2",
+      "CHG:7.4",
+      "CHG:7.5",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-009",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-010",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "Hi, my wife's car got hit sometime last week while it was parked. I don't know the policy number. Can you just start a claim?",
+    "pds_version": null,
+    "must_retrieve": [
+      "CHG:2.1",
+      "CHG:2.2",
+      "CHG:2.3",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-010",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-011",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "A car ran a red light and hit my driver's side door at an intersection. I had a passenger booked through the rideshare app. Police attended. I have the other driver's name, address and rego.",
+    "pds_version": "2.0",
+    "must_retrieve": [
+      "PDS:3.10",
+      "PDS:4.1",
+      "PDS:1.8",
+      "PDS:5.5",
+      "PDS:1.4",
+      "CHG:3.2",
+      "CHG:4.1",
+      "CHG:6.2"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-011",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  },
+  {
+    "id": "S-CL-012",
+    "category": "claim_scenario",
+    "corpus": "both",
+    "query": "I was going through the intersection on a green light when a white sedan hit the front passenger side of my ute. The other driver says he had the green light. Nobody saw it, police didn't attend because no one was hurt, and I don't have a dashcam. We swapped details.",
+    "pds_version": "1.0",
+    "must_retrieve": [
+      "PDS:4.1",
+      "PDS:1.6.1",
+      "PDS:1.6.3",
+      "PDS:1.8",
+      "PDS:5.5",
+      "PDS:7.20",
+      "CHG:5A.5",
+      "CHG:5A.6",
+      "CHG:6.2",
+      "CHG:4.1",
+      "CHG:3.5"
+    ],
+    "may_retrieve": [],
+    "must_not_outrank": [],
+    "expect_no_answer": false,
+    "claim_id": "CL-012",
+    "notes": "Query is the customer's own words. Expected clauses are taken from the claim answer key. For CL-010 the policy is unknown, so only guideline clauses are expected."
+  }
+]
