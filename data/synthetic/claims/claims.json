@@ -1,0 +1,275 @@
+[
+  {
+    "claim_id": "CL-001",
+    "policy_number": "AFC-100001",
+    "reported_at": "2026-11-14T17:40:00+11:00",
+    "channel": "web_form",
+    "claimant": {
+      "name": "Priya Nair",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "I was reversing into a tight parking spot at the shopping centre and clipped the front of a parked car, then hit a pole. My rear bumper is crushed and the other car has a damaged door.",
+    "fnol_fields": {
+      "loss_date": "2026-11-14",
+      "location": "Marrickville NSW 2204, shopping centre car park",
+      "driver_name": "Priya Nair",
+      "driver_licence_status": "full",
+      "police_report_number": null,
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": false,
+      "other_party_details_provided": false,
+      "photos_attached": true
+    }
+  },
+  {
+    "claim_id": "CL-002",
+    "policy_number": "AFC-100005",
+    "reported_at": "2026-11-08T09:15:00+11:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Aisha Rahman",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "Another car pulled out and hit my side. I had a passenger from the rideshare app in the back at the time. I only do rideshare on weekends, I didn't think I needed to tell you.",
+    "fnol_fields": {
+      "loss_date": "2026-11-07",
+      "location": "Parramatta NSW 2150, Church St intersection",
+      "driver_name": "Aisha Rahman",
+      "driver_licence_status": "full",
+      "police_report_number": "E-FAKE-7781",
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": true,
+      "other_party_details_provided": true,
+      "photos_attached": true
+    }
+  },
+  {
+    "claim_id": "CL-003",
+    "policy_number": "AFC-100003",
+    "reported_at": "2026-10-28T07:50:00+10:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Sarah Whitfield",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "Our RAV4 was stolen from our driveway overnight. Both keys are accounted for and we have the police report number. We have finance on the car.",
+    "fnol_fields": {
+      "loss_date": "2026-10-28",
+      "location": "Paddington QLD 4064, home driveway",
+      "driver_name": null,
+      "driver_licence_status": null,
+      "police_report_number": "QP-FAKE-2210",
+      "injuries": false,
+      "other_party_involved": false,
+      "photos_attached": false,
+      "vehicle_recovered_by_2026_11_11": false
+    }
+  },
+  {
+    "claim_id": "CL-004",
+    "policy_number": "AFC-100003",
+    "reported_at": "2026-11-20T22:05:00+10:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Tom Whitfield",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "Our son Liam, who is on his P plates, lost control on a wet road and hit a tree. The car is badly crushed at the front and it was towed from the scene. Liam has some bruising but is okay.",
+    "fnol_fields": {
+      "loss_date": "2026-11-20",
+      "location": "Brisbane QLD, Waterworks Rd",
+      "driver_name": "Liam Whitfield",
+      "driver_licence_status": "provisional",
+      "police_report_number": "QP-FAKE-2488",
+      "injuries": true,
+      "other_party_involved": false,
+      "photos_attached": true,
+      "towed": true
+    }
+  },
+  {
+    "claim_id": "CL-005",
+    "policy_number": "AFC-100004",
+    "reported_at": "2026-11-23T08:30:00+08:00",
+    "channel": "web_form",
+    "claimant": {
+      "name": "Daniel O'Brien",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "Big storm last night with hail. My ute was parked in the driveway. The bonnet, roof and tailgate are dented, and the bull bar is fine.",
+    "fnol_fields": {
+      "loss_date": "2026-11-22",
+      "location": "Joondalup WA 6027, home driveway",
+      "driver_name": null,
+      "driver_licence_status": null,
+      "police_report_number": null,
+      "injuries": false,
+      "other_party_involved": false,
+      "photos_attached": true,
+      "vehicle_parked": true
+    }
+  },
+  {
+    "claim_id": "CL-006",
+    "policy_number": "AFC-100006",
+    "reported_at": "2026-10-21T14:20:00+10:30",
+    "channel": "phone",
+    "claimant": {
+      "name": "Lena Kowalski",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "I had a small accident yesterday at the roundabout near my house. I'm 67 and quite shaken. The front of my Forester is damaged. I think my policy was due for renewal but I'm not sure I paid.",
+    "fnol_fields": {
+      "loss_date": "2026-10-20",
+      "location": "Norwood SA 5067, roundabout",
+      "driver_name": "Lena Kowalski",
+      "driver_licence_status": "full",
+      "police_report_number": null,
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": false,
+      "other_party_details_provided": true,
+      "photos_attached": true
+    }
+  },
+  {
+    "claim_id": "CL-007",
+    "policy_number": "AFC-100007",
+    "reported_at": "2026-08-16T10:00:00+10:00",
+    "channel": "web_form",
+    "claimant": {
+      "name": "Jack Thompson",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "My nephew Noah is 18 and on his learner permit. I was in the front passenger seat supervising him while he reversed out of our driveway and he scraped the gatepost. He has done about 30 hours of driving practice.",
+    "fnol_fields": {
+      "loss_date": "2026-08-15",
+      "location": "Merewether NSW 2291, home driveway",
+      "driver_name": "Noah Thompson",
+      "driver_dob": "2008-03-05",
+      "driver_licence_status": "learner (supervised)",
+      "police_report_number": null,
+      "injuries": false,
+      "other_party_involved": false,
+      "photos_attached": true
+    }
+  },
+  {
+    "claim_id": "CL-008",
+    "policy_number": "AFC-100007",
+    "reported_at": "2026-10-16T12:10:00+11:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Jack Thompson",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "I was stopped at traffic lights and a truck backed into my front. When I reported it I realised the registration ran out two weeks ago and I hadn't noticed. The truck driver was at fault and gave me his details.",
+    "fnol_fields": {
+      "loss_date": "2026-10-15",
+      "location": "Newcastle NSW 2300, Hunter St",
+      "driver_name": "Jack Thompson",
+      "driver_licence_status": "full",
+      "police_report_number": null,
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": true,
+      "other_party_details_provided": true,
+      "photos_attached": true
+    }
+  },
+  {
+    "claim_id": "CL-009",
+    "policy_number": "AFC-100002",
+    "reported_at": "2026-08-27T16:45:00+10:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Marcus Chen",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "My i30 was stolen from outside my flat sometime on Monday night. I only have one key because I lost the spare last month. I've had a tough few months and the car is really important for my work, so I need this sorted fast.",
+    "fnol_fields": {
+      "loss_date": "2026-08-24",
+      "location": "Brunswick VIC 3056, street parking",
+      "driver_name": null,
+      "driver_licence_status": null,
+      "police_report_number": "VP-FAKE-5530",
+      "injuries": false,
+      "other_party_involved": false,
+      "photos_attached": false,
+      "spare_key_available": false,
+      "days_between_loss_and_report": 3
+    }
+  },
+  {
+    "claim_id": "CL-010",
+    "policy_number": null,
+    "reported_at": "2026-11-30T19:30:00+11:00",
+    "channel": "web_chat",
+    "claimant": {
+      "name": "Arjun Nair",
+      "relationship_to_policy": "unknown"
+    },
+    "narrative": "Hi, my wife's car got hit sometime last week while it was parked. I don't know the policy number. Can you just start a claim?",
+    "fnol_fields": {
+      "loss_date": null,
+      "location": null,
+      "driver_name": null,
+      "driver_licence_status": null,
+      "police_report_number": null,
+      "injuries": null,
+      "other_party_involved": null,
+      "photos_attached": false
+    }
+  },
+  {
+    "claim_id": "CL-011",
+    "policy_number": "AFC-100002",
+    "reported_at": "2026-11-19T23:15:00+11:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Marcus Chen",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "A car ran a red light and hit my driver's side door at an intersection. I had a passenger booked through the rideshare app. Police attended. I have the other driver's name, address and rego.",
+    "fnol_fields": {
+      "loss_date": "2026-11-19",
+      "location": "Melbourne VIC 3000, Flinders St intersection",
+      "driver_name": "Marcus Chen",
+      "driver_licence_status": "full",
+      "police_report_number": "VP-FAKE-9012",
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": true,
+      "other_party_details_provided": true,
+      "photos_attached": true
+    }
+  },
+  {
+    "claim_id": "CL-012",
+    "policy_number": "AFC-100004",
+    "reported_at": "2026-11-26T18:30:00+08:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Daniel O'Brien",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "I was going through the intersection on a green light when a white sedan hit the front passenger side of my ute. The other driver says he had the green light. Nobody saw it, police didn't attend because no one was hurt, and I don't have a dashcam. We swapped details.",
+    "fnol_fields": {
+      "loss_date": "2026-11-26",
+      "location": "Joondalup WA 6027, Grand Blvd intersection",
+      "driver_name": "Daniel O'Brien",
+      "driver_licence_status": "full",
+      "police_report_number": null,
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": null,
+      "other_party_details_provided": true,
+      "other_party_says_insured_at_fault": true,
+      "witnesses": 0,
+      "dashcam_or_cctv": false,
+      "photos_attached": true
+    }
+  }
+]

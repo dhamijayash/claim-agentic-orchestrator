@@ -1,0 +1,92 @@
+[
+  {
+    "customer_id": "C001",
+    "name": "Priya Nair",
+    "address": "14 Fakeman St, Marrickville NSW 2204",
+    "email": "priya.nair@example.invalid",
+    "mobile": "0400 000 001",
+    "policies": [
+      "AFC-100001"
+    ]
+  },
+  {
+    "customer_id": "C002",
+    "name": "Marcus Chen",
+    "address": "7 Testwell Rd, Brunswick VIC 3056",
+    "email": "marcus.chen@example.invalid",
+    "mobile": "0400 000 002",
+    "policies": [
+      "AFC-100002"
+    ]
+  },
+  {
+    "customer_id": "C003",
+    "name": "Sarah Whitfield",
+    "address": "22 Sampleton Tce, Paddington QLD 4064",
+    "email": "sarah.whitfield@example.invalid",
+    "mobile": "0400 000 003",
+    "policies": [
+      "AFC-100003"
+    ]
+  },
+  {
+    "customer_id": "C004",
+    "name": "Tom Whitfield",
+    "address": "22 Sampleton Tce, Paddington QLD 4064",
+    "email": "tom.whitfield@example.invalid",
+    "mobile": "0400 000 004",
+    "policies": [
+      "AFC-100003"
+    ]
+  },
+  {
+    "customer_id": "C005",
+    "name": "Daniel O'Brien",
+    "address": "3 Mockley Pl, Joondalup WA 6027",
+    "email": "daniel.obrien@example.invalid",
+    "mobile": "0400 000 005",
+    "policies": [
+      "AFC-100004"
+    ]
+  },
+  {
+    "customer_id": "C006",
+    "name": "Aisha Rahman",
+    "address": "91 Dummy Ave, Parramatta NSW 2150",
+    "email": "aisha.rahman@example.invalid",
+    "mobile": "0400 000 006",
+    "policies": [
+      "AFC-100005"
+    ]
+  },
+  {
+    "customer_id": "C007",
+    "name": "Lena Kowalski",
+    "address": "5 Specimen Cres, Norwood SA 5067",
+    "email": "lena.kowalski@example.invalid",
+    "mobile": "0400 000 007",
+    "policies": [
+      "AFC-100006"
+    ]
+  },
+  {
+    "customer_id": "C008",
+    "name": "Jack Thompson",
+    "address": "40 Faux Lane, Merewether NSW 2291",
+    "email": "jack.thompson@example.invalid",
+    "mobile": "0400 000 008",
+    "policies": [
+      "AFC-100007"
+    ]
+  },
+  {
+    "customer_id": "C009",
+    "name": "Emma Thompson",
+    "address": "40 Faux Lane, Merewether NSW 2291",
+    "email": "emma.thompson@example.invalid",
+    "mobile": "0400 000 009",
+    "policies": [
+      "AFC-100007"
+    ]
+  }
+]

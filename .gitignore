@@ -10,3 +10,6 @@ wheels/
 .venv
 
 .env
+
+# Generated build artefacts (regenerate with bm25_store.py)
+data/bm25_index.json

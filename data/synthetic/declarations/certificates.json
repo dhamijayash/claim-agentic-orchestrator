@@ -1,0 +1,522 @@
+[
+  {
+    "policy_number": "AFC-100001",
+    "certificate_id": "CERT-100001-2026",
+    "status": "active",
+    "period_of_insurance": {
+      "start": "2026-03-15",
+      "end": "2027-03-14"
+    },
+    "pds_in_force": {
+      "doc_id": "aamifake-comprehensive-pds-v1",
+      "version": "1.0",
+      "spds": []
+    },
+    "insured": [
+      {
+        "customer_id": "C001",
+        "name": "Priya Nair"
+      }
+    ],
+    "listed_drivers": [
+      {
+        "name": "Priya Nair",
+        "date_of_birth": "1992-04-18",
+        "licence_type": "full",
+        "licence_held_since": "2010-06-01",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      },
+      {
+        "name": "Arjun Nair",
+        "date_of_birth": "1990-09-02",
+        "licence_type": "full",
+        "licence_held_since": "2008-05-20",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      }
+    ],
+    "car": {
+      "make": "Mazda",
+      "model": "CX-5 Touring",
+      "year": 2021,
+      "registration": "FAKE01",
+      "vin": "FAKEVIN0000000001",
+      "first_registered": "2021-02-10",
+      "registration_expiry": "2027-02-09",
+      "finance": null,
+      "modifications": [],
+      "accessories": []
+    },
+    "use": "private use only",
+    "garaging": {
+      "suburb": "Marrickville",
+      "state": "NSW",
+      "postcode": "2204"
+    },
+    "amount_covered": 32000,
+    "excesses": {
+      "standard": 700,
+      "age_under_25": 500,
+      "driver_history": 400,
+      "inexperienced_driver": 400,
+      "unlisted_driver": 600
+    },
+    "optional_covers": [
+      "windscreen_and_window_glass"
+    ],
+    "special_conditions": [],
+    "premium": {
+      "annual_total": 1420.0,
+      "payment_frequency": "annual",
+      "instalment_amount": null
+    },
+    "design_notes": [
+      "Baseline clean policy.",
+      "Commenced under PDS v1.0 and stays on v1.0 until renewal on 2027-03-15, even after v2.0 becomes current.",
+      "Unlisted-driver excess test: a friend or relative not on the certificate may drive; excess stacks."
+    ]
+  },
+  {
+    "policy_number": "AFC-100002",
+    "certificate_id": "CERT-100002-2026",
+    "status": "active",
+    "period_of_insurance": {
+      "start": "2026-08-10",
+      "end": "2027-08-09"
+    },
+    "pds_in_force": {
+      "doc_id": "aamifake-comprehensive-pds-v2",
+      "version": "2.0",
+      "spds": [],
+      "note": "v2.0 not yet written"
+    },
+    "insured": [
+      {
+        "customer_id": "C002",
+        "name": "Marcus Chen"
+      }
+    ],
+    "listed_drivers": [
+      {
+        "name": "Marcus Chen",
+        "date_of_birth": "2003-02-27",
+        "licence_type": "full",
+        "licence_held_since": "2021-03-01",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      }
+    ],
+    "car": {
+      "make": "Hyundai",
+      "model": "i30 Active",
+      "year": 2018,
+      "registration": "FAKE02",
+      "vin": "FAKEVIN0000000002",
+      "first_registered": "2018-05-22",
+      "registration_expiry": "2027-04-30",
+      "finance": null,
+      "modifications": [],
+      "accessories": []
+    },
+    "use": "private use only",
+    "garaging": {
+      "suburb": "Brunswick",
+      "state": "VIC",
+      "postcode": "3056"
+    },
+    "amount_covered": 16500,
+    "excesses": {
+      "standard": 850,
+      "age_under_25": 500,
+      "driver_history": 400,
+      "inexperienced_driver": 400,
+      "unlisted_driver": 600
+    },
+    "optional_covers": [],
+    "special_conditions": [],
+    "premium": {
+      "annual_total": 2890.0,
+      "payment_frequency": "monthly",
+      "instalment_amount": 240.83
+    },
+    "design_notes": [
+      "Driver under 25, so age excess applies.",
+      "Commenced after 1 July 2026, so PDS v2.0 applies."
+    ]
+  },
+  {
+    "policy_number": "AFC-100003",
+    "certificate_id": "CERT-100003-2026",
+    "status": "active",
+    "period_of_insurance": {
+      "start": "2026-06-01",
+      "end": "2027-05-31"
+    },
+    "pds_in_force": {
+      "doc_id": "aamifake-comprehensive-pds-v1",
+      "version": "1.0",
+      "spds": []
+    },
+    "insured": [
+      {
+        "customer_id": "C003",
+        "name": "Sarah Whitfield"
+      },
+      {
+        "customer_id": "C004",
+        "name": "Tom Whitfield"
+      }
+    ],
+    "listed_drivers": [
+      {
+        "name": "Sarah Whitfield",
+        "date_of_birth": "1985-01-14",
+        "licence_type": "full",
+        "licence_held_since": "2003-02-11",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      },
+      {
+        "name": "Tom Whitfield",
+        "date_of_birth": "1983-07-30",
+        "licence_type": "full",
+        "licence_held_since": "2001-09-15",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      },
+      {
+        "name": "Liam Whitfield",
+        "date_of_birth": "2007-05-09",
+        "licence_type": "provisional",
+        "licence_held_since": "2025-06-10",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      }
+    ],
+    "car": {
+      "make": "Toyota",
+      "model": "RAV4 Hybrid GX",
+      "year": 2024,
+      "registration": "FAKE03",
+      "vin": "FAKEVIN0000000003",
+      "first_registered": "2024-11-12",
+      "registration_expiry": "2027-01-15",
+      "finance": {
+        "credit_provider": "Fictional Auto Finance Pty Ltd"
+      },
+      "modifications": [],
+      "accessories": [
+        "tow bar",
+        "roof rails"
+      ]
+    },
+    "use": "private use only",
+    "garaging": {
+      "suburb": "Paddington",
+      "state": "QLD",
+      "postcode": "4064"
+    },
+    "amount_covered": 46000,
+    "excesses": {
+      "standard": 750,
+      "age_under_25": 500,
+      "driver_history": 400,
+      "inexperienced_driver": 400,
+      "unlisted_driver": 750
+    },
+    "optional_covers": [
+      "hire_car_after_an_event_unlimited_days",
+      "windscreen_and_window_glass"
+    ],
+    "special_conditions": [],
+    "premium": {
+      "annual_total": 2240.0,
+      "payment_frequency": "monthly",
+      "instalment_amount": 186.67
+    },
+    "design_notes": [
+      "Joint policyholders; car under finance.",
+      "Car first registered 2024-11-12: 'new car after a total loss' (clause 5.3) applies only to losses before 2026-11-12.",
+      "Provisional driver Liam is under 25, so age excess applies."
+    ]
+  },
+  {
+    "policy_number": "AFC-100004",
+    "certificate_id": "CERT-100004-2026",
+    "status": "active",
+    "period_of_insurance": {
+      "start": "2026-01-20",
+      "end": "2027-01-19"
+    },
+    "pds_in_force": {
+      "doc_id": "aamifake-comprehensive-pds-v1",
+      "version": "1.0",
+      "spds": []
+    },
+    "insured": [
+      {
+        "customer_id": "C005",
+        "name": "Daniel O'Brien"
+      }
+    ],
+    "listed_drivers": [
+      {
+        "name": "Daniel O'Brien",
+        "date_of_birth": "1974-11-03",
+        "licence_type": "full",
+        "licence_held_since": "1992-12-01",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": true,
+        "note": "Licence suspended March to September 2024"
+      }
+    ],
+    "car": {
+      "make": "Ford",
+      "model": "Ranger XLT",
+      "year": 2016,
+      "registration": "FAKE04",
+      "vin": "FAKEVIN0000000004",
+      "first_registered": "2016-08-03",
+      "registration_expiry": "2026-12-20",
+      "finance": null,
+      "modifications": [
+        "bull bar",
+        "2-inch suspension lift"
+      ],
+      "accessories": [
+        "roof racks"
+      ]
+    },
+    "use": "private use only",
+    "garaging": {
+      "suburb": "Joondalup",
+      "state": "WA",
+      "postcode": "6027"
+    },
+    "amount_covered": 29000,
+    "excesses": {
+      "standard": 900,
+      "age_under_25": 500,
+      "driver_history": 400,
+      "inexperienced_driver": 400,
+      "unlisted_driver": 800
+    },
+    "optional_covers": [],
+    "special_conditions": [
+      "Modifications disclosed and accepted: bull bar and 2-inch suspension lift."
+    ],
+    "premium": {
+      "annual_total": 1980.0,
+      "payment_frequency": "annual",
+      "instalment_amount": null
+    },
+    "design_notes": [
+      "Driver history excess applies (licence suspension within 3 years before the period began).",
+      "Modified vehicle; amount covered includes modifications."
+    ]
+  },
+  {
+    "policy_number": "AFC-100005",
+    "certificate_id": "CERT-100005-2026",
+    "status": "active",
+    "period_of_insurance": {
+      "start": "2026-02-05",
+      "end": "2027-02-04"
+    },
+    "pds_in_force": {
+      "doc_id": "aamifake-comprehensive-pds-v1",
+      "version": "1.0",
+      "spds": []
+    },
+    "insured": [
+      {
+        "customer_id": "C006",
+        "name": "Aisha Rahman"
+      }
+    ],
+    "listed_drivers": [
+      {
+        "name": "Aisha Rahman",
+        "date_of_birth": "1997-06-21",
+        "licence_type": "full",
+        "licence_held_since": "2015-08-01",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      }
+    ],
+    "car": {
+      "make": "Kia",
+      "model": "Cerato Sport",
+      "year": 2019,
+      "registration": "FAKE05",
+      "vin": "FAKEVIN0000000005",
+      "first_registered": "2019-03-18",
+      "registration_expiry": "2027-03-17",
+      "finance": null,
+      "modifications": [],
+      "accessories": []
+    },
+    "use": "private use only",
+    "garaging": {
+      "suburb": "Parramatta",
+      "state": "NSW",
+      "postcode": "2150"
+    },
+    "amount_covered": 15000,
+    "excesses": {
+      "standard": 650,
+      "age_under_25": 500,
+      "driver_history": 400,
+      "inexperienced_driver": 400,
+      "unlisted_driver": 600
+    },
+    "optional_covers": [],
+    "special_conditions": [],
+    "premium": {
+      "annual_total": 1310.0,
+      "payment_frequency": "annual",
+      "instalment_amount": null
+    },
+    "design_notes": [
+      "Declared private use only.",
+      "Used for weekend rideshare driving (not on the certificate). Rideshare is excluded in v1.0 (clause 3.10) and would be covered under v2.0; also raises a duty of disclosure question."
+    ]
+  },
+  {
+    "policy_number": "AFC-100006",
+    "certificate_id": "CERT-100006-2025",
+    "status": "expired",
+    "period_of_insurance": {
+      "start": "2025-10-10",
+      "end": "2026-10-09"
+    },
+    "pds_in_force": {
+      "doc_id": "aamifake-comprehensive-pds-v1",
+      "version": "1.0",
+      "spds": []
+    },
+    "insured": [
+      {
+        "customer_id": "C007",
+        "name": "Lena Kowalski"
+      }
+    ],
+    "listed_drivers": [
+      {
+        "name": "Lena Kowalski",
+        "date_of_birth": "1959-08-12",
+        "licence_type": "full",
+        "licence_held_since": "1977-04-02",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      }
+    ],
+    "car": {
+      "make": "Subaru",
+      "model": "Forester 2.5i",
+      "year": 2012,
+      "registration": "FAKE06",
+      "vin": "FAKEVIN0000000006",
+      "first_registered": "2012-06-30",
+      "registration_expiry": "2027-06-29",
+      "finance": null,
+      "modifications": [],
+      "accessories": []
+    },
+    "use": "private use only",
+    "garaging": {
+      "suburb": "Norwood",
+      "state": "SA",
+      "postcode": "5067"
+    },
+    "amount_covered": 9500,
+    "excesses": {
+      "standard": 600,
+      "age_under_25": 500,
+      "driver_history": 400,
+      "inexperienced_driver": 400,
+      "unlisted_driver": 600
+    },
+    "optional_covers": [],
+    "special_conditions": [],
+    "premium": {
+      "annual_total": 1150.0,
+      "payment_frequency": "annual",
+      "instalment_amount": null
+    },
+    "design_notes": [
+      "Renewal offered but not paid; policy lapsed on 2026-10-09 and no cover after that date."
+    ]
+  },
+  {
+    "policy_number": "AFC-100007",
+    "certificate_id": "CERT-100007-2026",
+    "status": "active",
+    "period_of_insurance": {
+      "start": "2026-04-12",
+      "end": "2027-04-11"
+    },
+    "pds_in_force": {
+      "doc_id": "aamifake-comprehensive-pds-v1",
+      "version": "1.0",
+      "spds": []
+    },
+    "insured": [
+      {
+        "customer_id": "C008",
+        "name": "Jack Thompson"
+      },
+      {
+        "customer_id": "C009",
+        "name": "Emma Thompson"
+      }
+    ],
+    "listed_drivers": [
+      {
+        "name": "Jack Thompson",
+        "date_of_birth": "1981-03-09",
+        "licence_type": "full",
+        "licence_held_since": "1999-01-20",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      },
+      {
+        "name": "Emma Thompson",
+        "date_of_birth": "1982-12-01",
+        "licence_type": "full",
+        "licence_held_since": "2000-06-12",
+        "licence_cancelled_suspended_or_restricted_in_prior_3_years": false
+      }
+    ],
+    "car": {
+      "make": "Toyota",
+      "model": "Corolla Ascent Sport",
+      "year": 2020,
+      "registration": "FAKE07",
+      "vin": "FAKEVIN0000000007",
+      "first_registered": "2020-09-05",
+      "registration_expiry": "2026-09-30",
+      "finance": null,
+      "modifications": [],
+      "accessories": []
+    },
+    "use": "private use only",
+    "garaging": {
+      "suburb": "Merewether",
+      "state": "NSW",
+      "postcode": "2291"
+    },
+    "amount_covered": 24000,
+    "excesses": {
+      "standard": 700,
+      "age_under_25": 500,
+      "driver_history": 400,
+      "inexperienced_driver": 400,
+      "unlisted_driver": 600
+    },
+    "optional_covers": [
+      "windscreen_and_window_glass"
+    ],
+    "special_conditions": [],
+    "premium": {
+      "annual_total": 1360.0,
+      "payment_frequency": "annual",
+      "instalment_amount": null
+    },
+    "design_notes": [
+      "Registration expired 2026-09-30: unregistered-car exclusion (clause 3.26) in play for later losses.",
+      "A learner driver in the household (the Thompsons' nephew, 18) is not a listed driver. If correctly supervised: unlisted driver + age excess stack on top of the standard excess (the inexperienced driver excess applies only to drivers 25 or over). If unsupervised or non-compliant: unlicensed-driving exclusion (clause 3.25)."
+    ]
+  }
+]
