@@ -37,6 +37,10 @@ def chat(messages, **kw) -> str:
     # hundred: the coverage judge writes about 100. Raise TEXT_NUM_PREDICT if
     # TEXT_THINKING is ever turned back on, since reasoning needs thousands.
     kw.setdefault("num_predict", int(os.getenv("TEXT_NUM_PREDICT", "512")))
+    # A judge call measures 130-145s on this machine, so 300s is ample. On
+    # CL-009 one call ran 1,961 SECONDS before LiteLLM gave up at its own
+    # 600s default, and the failure was then swallowed into a grounding pass.
+    kw.setdefault("timeout", float(os.getenv("TEXT_TIMEOUT", "300")))
     if os.getenv("TEXT_THINKING", "0").lower() not in ("1", "true", "yes"):
         kw.setdefault("think", False)
 

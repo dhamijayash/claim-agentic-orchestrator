@@ -76,6 +76,7 @@ class GroundingFailure(BaseModel):
         "clause_not_retrieved",  # cited clause ID not in the retrieved set
         "clause_does_not_support",  # clause text does not back up the statement
         "empty_analysis",        # the model returned no analysis to ground at all
+        "model_unavailable",     # the judge could not be reached, so nothing was verified
     ]
     clause_id: str | None = None
 

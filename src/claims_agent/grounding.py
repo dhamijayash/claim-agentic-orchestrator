@@ -86,7 +86,7 @@ def _format_item(number: int, statement: str, citation: Citation) -> str:
     )
 
 
-def _support_verdicts(pairs: list[tuple[str, Citation]]) -> list[bool]:
+def _support_verdicts(pairs: list[tuple[str, Citation]]) -> list[bool | None]:
     """Judge each (statement, clause) pair in its OWN model call.
 
     These were batched into ONE call to stop the retry loop costing dozens of
@@ -103,17 +103,25 @@ def _support_verdicts(pairs: list[tuple[str, Citation]]) -> list[bool]:
 
     temperature=0 because a classifier has no business sampling.
 
-    A model error or an unparseable reply still gives the benefit of the doubt:
-    a claim that keeps failing escalates to an adjuster anyway (CHG 5.6).
+    A FAILED CALL RETURNS None, not True. It used to return True - benefit of
+    the doubt - and on CL-009 a 1,961-second timeout silently became "every
+    statement is supported", so the claim reported `grounded=True` with zero
+    failures while nothing had actually been verified. A model that could not
+    look must not create confidence; `check_grounding` turns None into a
+    `model_unavailable` failure, which escalates to an adjuster (CHG 5.6).
+
+    An UNPARSEABLE reply still gives the benefit of the doubt: the model did
+    answer, we just could not read it, and a claim that keeps failing escalates
+    anyway.
     """
-    verdicts: list[bool] = []
+    verdicts: list[bool | None] = []
 
     for statement, citation in pairs:
         prompt = _SUPPORT_PROMPT.format(items=_format_item(1, statement, citation))
         try:
             reply = chat([{"role": "user", "content": prompt}], temperature=0)
         except Exception:
-            verdicts.append(True)
+            verdicts.append(None)  # could not judge - NOT "supported"
             continue
 
         reply = _THINK_RE.sub("", reply or "")
@@ -161,6 +169,11 @@ def _retry_hint(failures: list[GroundingFailure]) -> str:
 
     if any(f.reason == "no_citation" for f in failures):
         parts.append("some statements lack any clause citation")
+
+    if any(f.reason == "model_unavailable" for f in failures):
+        parts.append(
+            "the grounding judge could not be reached, so nothing was verified"
+        )
 
     if not parts:
         # Every reason has a branch above, so an empty hint means a new reason
@@ -238,7 +251,15 @@ def check_grounding(inp: GroundingInput) -> GroundingResult:
 
     # Check 3: one model call for every pending pair.
     for (stmt, citation), supported in zip(pending, _support_verdicts(pending)):
-        if not supported:
+        if supported is None:
+            failures.append(
+                GroundingFailure(
+                    statement=stmt,
+                    reason="model_unavailable",
+                    clause_id=citation.clause_id,
+                )
+            )
+        elif not supported:
             failures.append(
                 GroundingFailure(
                     statement=stmt,

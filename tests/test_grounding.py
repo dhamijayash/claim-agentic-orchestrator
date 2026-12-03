@@ -173,8 +173,13 @@ def test_thinking_block_is_stripped():
     assert any(f.reason == "clause_does_not_support" for f in result.failures)
 
 
-def test_model_error_does_not_fail_the_claim():
-    """A broken model must not invent a grounding failure; persistent trouble escalates."""
+def test_an_unreachable_judge_escalates_instead_of_passing():
+    """A model that could not look must not create confidence.
+
+    This returned True - benefit of the doubt - and on CL-009 a 1,961-second
+    timeout silently became "every statement is supported", so the claim
+    reported grounded=True with zero failures while nothing was verified.
+    """
     inp = GroundingInput(
         claim_text="The claim is excluded under clause 3.2 because of alcohol.",
         citations=[_ALCOHOL_CITATION],
@@ -182,7 +187,24 @@ def test_model_error_does_not_fail_the_claim():
     with patch("claims_agent.grounding.chat", side_effect=RuntimeError("ollama down")):
         result = check_grounding(inp)
 
+    assert result.verdict == "fail"
+    assert [f.reason for f in result.failures] == ["model_unavailable"]
+    assert "could not be reached" in result.retry_hint
+    # It must NOT be reported as the clause failing to support the statement.
     assert not any(f.reason == "clause_does_not_support" for f in result.failures)
+
+
+def test_an_unreadable_reply_still_gets_the_benefit_of_the_doubt():
+    """Different from a failed call: the model DID answer, we just could not
+    parse it. A claim that keeps failing escalates anyway (CHG 5.6)."""
+    inp = GroundingInput(
+        claim_text="The claim is excluded under clause 3.2 because of alcohol.",
+        citations=[_ALCOHOL_CITATION],
+    )
+    with patch("claims_agent.grounding.chat", return_value="hard to say, really"):
+        result = check_grounding(inp)
+
+    assert result.verdict == "pass"
 
 
 def test_retry_hint_populated_on_fail():

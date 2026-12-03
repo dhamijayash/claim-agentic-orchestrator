@@ -59,6 +59,36 @@ _SECTION_BLOCK: dict[str, str] = {
 }
 
 
+# A carve-out written as PROSE rather than as a bold line marker. Clause 2.1
+# reads "We cover your car as described on your certificate ... We do not cover
+# fuel or lubricants, baby capsules and child seats, or lost car keys" in ONE
+# paragraph, so marker splitting left the whole clause labelled `cover`. On
+# CL-009 the model read that carve-out inside a cover chunk and reported 2.1 as
+# both the cover clause AND the engaged exclusion - incoherent, and correct
+# given the chunk it was handed. Measured: exactly two chunks have this shape
+# (1.7 and 2.1), so this rule's blast radius is known and small.
+_CARVE_OUT_RE = re.compile(
+    r"We (?:do not|don't) cover" + chr(92) + "b|We will not pay" + chr(92) + "b",
+    re.IGNORECASE,
+)
+
+
+def _carve_out_pieces(line: str) -> list[tuple[str | None, str]]:
+    """Split one line where a prose carve-out begins.
+
+    Returns (block override, text) pairs. None means "stay in whatever block we
+    are already in"; "exclusion" means this piece is a carve-out itself.
+    """
+    match = _CARVE_OUT_RE.search(line)
+    if not match:
+        return [(None, line)]
+    head, tail = line[: match.start()].strip(), line[match.start() :].strip()
+    pieces: list[tuple[str | None, str]] = []
+    if head:
+        pieces.append((None, head))
+    pieces.append(("exclusion", tail))
+    return pieces
+
 def _marker(line: str) -> str | None:
     """The block a line opens, or None if it opens no block."""
     m = _BOLD_LEAD_RE.match(line.strip())
@@ -88,17 +118,35 @@ def _split_blocks(lines: list[str], default_block: str) -> list[tuple[str, str]]
     current = default_block
     buf: list[str] = []
 
+    def keep() -> None:
+        if "\n".join(buf).strip():
+            found.append((current, list(buf)))
+
     for line in lines:
         marker = _marker(line)
-        if marker is None:
+        if marker is not None:
+            keep()
+            current, buf = marker, [line]
+            continue
+
+        pieces = _carve_out_pieces(line)
+        if len(pieces) == 1 and pieces[0][0] is None:
             buf.append(line)
             continue
-        if "\n".join(buf).strip():
-            found.append((current, buf))
-        current, buf = marker, [line]
 
-    if "\n".join(buf).strip():
-        found.append((current, buf))
+        for override, text in pieces:
+            if override is None:
+                buf.append(text)
+                continue
+            # The carve-out becomes its own one-sentence block, and the lines
+            # after it go back to the clause's default role - otherwise clause
+            # 2.1's accessory and modification definitions would land inside
+            # the exclusion.
+            keep()
+            found.append((override, [text]))
+            current, buf = default_block, []
+
+    keep()
 
     merged: dict[str, list[str]] = {}
     for block, body in found:
