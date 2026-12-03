@@ -13,3 +13,11 @@ wheels/
 
 # Generated build artefacts (regenerate with bm25_store.py)
 data/bm25_index.json
+
+# THE CORPUS IS LOCAL ONLY, deliberately (2026-12-03). The PDS wording and the
+# handling guidelines are not published. They are the SOURCE of all 294 chunks:
+# ingest.py parses them and nothing regenerates them, so a fresh clone has an
+# EMPTY corpus until these are supplied out of band. evals/rag_eval_set.json and
+# evals/claims_expected.json still reference clause ids inside them.
+data/synthetic/policy_forms/
+data/synthetic/guidelines/

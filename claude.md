@@ -49,8 +49,8 @@ Python, LangGraph, LiteLLM (Ollama locally: `qwen3:8b` LLM, `qwen2.5vl:7b` visio
 | `src/claims_agent/reranker.py` | LLM-as-judge reranker (qwen3:8b); falls back to original order on error | rarely |
 | `src/claims_agent/citations.py` | `format_citations()`, `citations_to_prompt_block()` | yes for Phase 4 |
 | `src/claims_agent/grounding.py` | grounding validator (matrix 5g, CHG 5.1, 5.6) -> `GroundingResult` with `retry_hint` | yes for Phase 4 |
-| `data/synthetic/policy_forms/*_v1.md`, `*_v2.md` | PDS, about 8,000 words each | NO: use the retriever or grep a clause ID |
-| `data/synthetic/guidelines/aamifake_claims_handling_guidelines.md` | internal rules, CHG clauses, 2,800+ words | NO: same |
+| `data/synthetic/policy_forms/*_v1.md`, `*_v2.md` | PDS, about 8,000 words each. **NOT IN GIT** (see below) | NO: use the retriever or grep a clause ID |
+| `data/synthetic/guidelines/aamifake_claims_handling_guidelines.md` | internal rules, CHG clauses, 2,800+ words. **NOT IN GIT** | NO: same |
 | `data/synthetic/declarations/certificates.json` | 7 policies AFC-100001..007 (has `design_notes`) | only to change the schema |
 | `data/synthetic/declarations/customers.json` | 9 customers | rarely |
 | `data/synthetic/claims/claims.json` | 14 FNOL inputs CL-001..014 (what the system sees) | when building intake/graph |
@@ -70,6 +70,30 @@ PDS + guidelines -> RAG store (chunked, embedded). Certificates + customers -> s
 
 ## Decision-rights matrix (v3.1) row labels
 1 FNOL | 2 caller verify | 3 policy lookup | 4 PDS version | 5a peril | 5b coverage match | 5c limits/excess | 5d exclusions | 5e driver check | 5f registration | 5g grounding | 6 liability | 7 fraud | 8 triage | 9 coverage decision (gate) | 10 reserve (gate) | 11 total loss | 12 payment (human only) | 13 comms draft | 14 decline letter | 15 recovery flag | 16 vulnerable customer.
+
+## THE CORPUS IS LOCAL ONLY (decided 2026-12-03)
+The PDS wording and the handling guidelines are deliberately NOT published, and
+`.gitignore` now excludes `data/synthetic/policy_forms/` and
+`data/synthetic/guidelines/` so they cannot be re-added by accident.
+
+WHAT THIS MEANS, and it is easy to trip over:
+- Those three Markdown files are the SOURCE of all 294 chunks. `ingest.py`
+  parses them; nothing regenerates them. A FRESH CLONE HAS AN EMPTY CORPUS and
+  nothing warns you - `parse_all` simply returns the 50 guideline chunks' worth
+  of nothing and `--rebuild` writes an empty table.
+- `evals/rag_eval_set.json` and `evals/claims_expected.json` ARE still in git
+  and still reference clause ids inside those documents, so on a fresh clone the
+  eval set points at clauses nothing can retrieve.
+- They remain in git HISTORY before the 2026-12-03 deletion commits, so they are
+  recoverable with `git show a82f090:data/synthetic/policy_forms/aamifake_comprehensive_pds_v1.md`.
+- Keep a copy outside the repo. Postgres holds the embedded chunks, so an
+  existing `pgdata` volume keeps working without the files - which means you can
+  lose them and not notice until the next re-ingest.
+
+No credential lives in the repo either: `docker-compose.yml` takes
+`POSTGRES_PASSWORD` from `.env`. Postgres only applies it when the volume is
+FIRST created, so an existing `pgdata` volume keeps the password it was built
+with and that value must match the one inside `DATABASE_URL`.
 
 ## Bringing it up (in this order)
 
