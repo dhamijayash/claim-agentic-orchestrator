@@ -65,32 +65,34 @@ def hybrid_search(
     scores: dict[str, float] = {}
     meta: dict[str, dict[str, Any]] = {}
 
-    for rank, item in enumerate(bm25_results):
-        cid = item["id"]
-        scores[cid] = scores.get(cid, 0.0) + _rrf_score(rank)
-        meta[cid] = {
+    def _meta(item: dict[str, Any]) -> dict[str, Any]:
+        """Carry `block` through the fusion.
+
+        Both arms supply it and every consumer needs it: the coverage node
+        splits its cover and exclusion pools on `block`, and grounding counts
+        unaddressed exclusions by it. Rebuilding the dict without it silently
+        emptied the exclusion pool, because a Citation with block=None belongs
+        to neither pool.
+        """
+        return {
             "id": item["id"],
             "doc_type": item["doc_type"],
             "version": item["version"],
             "clause_id": item["clause_id"],
             "heading": item["heading"],
             "text": item["text"],
+            "block": item.get("block"),
         }
+
+    for rank, item in enumerate(bm25_results):
+        cid = item["id"]
+        scores[cid] = scores.get(cid, 0.0) + _rrf_score(rank)
+        meta[cid] = _meta(item)
 
     for rank, item in enumerate(semantic_results):
         cid = item["id"]
         scores[cid] = scores.get(cid, 0.0) + _rrf_score(rank)
-        meta.setdefault(
-            cid,
-            {
-                "id": item["id"],
-                "doc_type": item["doc_type"],
-                "version": item["version"],
-                "clause_id": item["clause_id"],
-                "heading": item["heading"],
-                "text": item["text"],
-            },
-        )
+        meta.setdefault(cid, _meta(item))
 
     ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:k]
     return [{**meta[cid], "rrf_score": score} for cid, score in ranked]

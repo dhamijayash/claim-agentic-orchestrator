@@ -32,10 +32,10 @@ def _claim(claim_id: str) -> FnolInput:
 # FNOL parsing
 # ---------------------------------------------------------------------------
 
-def test_all_twelve_claims_parse():
+def test_every_claim_parses():
     claims = [FnolInput.model_validate(c) for c in _raw_claims()]
-    assert len(claims) == 12
-    assert [c.claim_id for c in claims] == [f"CL-{i:03d}" for i in range(1, 13)]
+    assert len(claims) == 14
+    assert [c.claim_id for c in claims] == [f"CL-{i:03d}" for i in range(1, 15)]
 
 
 def test_cl010_nulls_survive():

@@ -20,10 +20,90 @@ _CLAUSE_RE = re.compile(
     r"(?:\s+(.+))?$"                                   # optional heading text
 )
 
-# Matches ## section headings, e.g.:
-#   ## 3. Things we don't cover
-#   ## CHG 5A. Liability assessment
-_SECTION_RE = re.compile(r"^##\s+((?:CHG\s+)?[\d]+(?:[A-Z])?)[.\s]")
+# Matches ## section headings AND captures the title, e.g.:
+#   ## 3. Things we don't cover      -> ('3', 'Things we don't cover')
+#   ## CHG 5A. Liability assessment  -> ('CHG 5A', 'Liability assessment')
+_SECTION_RE = re.compile(r"^##\s+((?:CHG\s+)?[\d]+(?:[A-Z])?)[.\s]+(.*)$")
+
+# A line that OPENS a block, e.g. "**We cover** accidental loss or damage ...".
+_BOLD_LEAD_RE = re.compile(r"^\*\*([^*]+)\*\*")
+
+# ONLY these three markers split a clause. Measured across both PDS versions:
+# 14x "We cover", 13x "Limit.", 9x "We don't cover", plus "By you." and
+# "By us." once each. Those last two are not operative force, and treating
+# every bold lead as a boundary would fragment the excess clause for no gain.
+_BLOCK_MARKERS: dict[str, str] = {
+    "we cover": "cover",
+    "we don't cover": "exclusion",
+    "we do not cover": "exclusion",
+    "we will not pay": "exclusion",
+    "limit": "limit",
+}
+
+# What a clause DOES when it carries no operative marker, by PDS section.
+# Section 2 is "What we cover: the basics" and section 7 holds theft (7.15),
+# total loss (7.16) and cars under finance (7.17): both were unreachable while
+# the cover pool was hard-coded to sections 4, 5 and 6.
+_SECTION_BLOCK: dict[str, str] = {
+    "1": "condition",   # excesses, the waiver, duties
+    "2": "cover",       # what we cover: the basics
+    "3": "exclusion",   # all 26 clauses; none carries a marker
+    "4": "cover",
+    "5": "cover",
+    "6": "cover",
+    "7": "process",     # making a claim
+    "8": "other",       # worked examples, "not part of your policy"
+    "9": "other",       # our contract with you
+    "10": "other",      # complaints
+    "11": "definition",
+}
+
+
+def _marker(line: str) -> str | None:
+    """The block a line opens, or None if it opens no block."""
+    m = _BOLD_LEAD_RE.match(line.strip())
+    if not m:
+        return None
+    return _BLOCK_MARKERS.get(m.group(1).strip().lower().rstrip("."))
+
+
+def _default_block(doc_type: str, section: str) -> str:
+    if doc_type != "pds":
+        return "process"  # internal handling guidelines are procedure, not cover terms
+    return _SECTION_BLOCK.get(section, "other")
+
+
+def _split_blocks(lines: list[str], default_block: str) -> list[tuple[str, str]]:
+    """Split a clause body at its operative markers.
+
+    Why at all: clause 5.8 holds "We cover ... trailers", "We don't cover a
+    trailer that was damaged" and "Limit. $1,500" in one chunk, so it embeds to
+    ONE vector averaging three opposite meanings. Such a vector is weakly near
+    everything, which is why trailer cover kept surfacing on a theft claim.
+
+    Blocks sharing a role are merged, so a clause cannot produce two chunks with
+    the same id, and text before the first marker keeps the section default.
+    """
+    found: list[tuple[str, list[str]]] = []
+    current = default_block
+    buf: list[str] = []
+
+    for line in lines:
+        marker = _marker(line)
+        if marker is None:
+            buf.append(line)
+            continue
+        if "\n".join(buf).strip():
+            found.append((current, buf))
+        current, buf = marker, [line]
+
+    if "\n".join(buf).strip():
+        found.append((current, buf))
+
+    merged: dict[str, list[str]] = {}
+    for block, body in found:
+        merged.setdefault(block, []).extend(body)
+    return [(block, "\n".join(body).strip()) for block, body in merged.items()]
 
 # Matches table rows that carry an explicit sub-clause ID in column 1, e.g.:
 #   | 1.6.2 | Age excess | A driver under 25 ... |
@@ -72,35 +152,49 @@ def parse_document(path: Path) -> list[ClauseChunk]:
         effective_to = date.fromisoformat(effective_to)
 
     chunks: list[ClauseChunk] = []
+    section_num: str = ""
+    section_title: str = ""
+    section_preamble: list[str] = []
     current_clause_id: str | None = None
     current_heading: str = ""
     current_lines: list[str] = []
 
-    def flush() -> None:
-        if current_clause_id is None:
-            return
-        text = "\n".join(current_lines).strip()
-        if not text:
-            return
-        section = _extract_section(current_clause_id)
-        chunk_id = f"{doc_type}:{version}:{current_clause_id}"
+    def _emit(clause_id: str, heading: str, block: str, text: str, suffix: bool) -> None:
+        preamble = " ".join(l.strip() for l in section_preamble if l.strip()).strip()
         chunks.append(
             ClauseChunk(
-                id=chunk_id,
+                id=f"{doc_type}:{version}:{clause_id}" + (f"#{block}" if suffix else ""),
                 doc_type=doc_type,
                 version=version,
                 effective_from=effective_from,
                 effective_to=effective_to,
-                section=section,
-                clause_id=current_clause_id,
-                heading=current_heading,
-                text=text,
+                section=_extract_section(clause_id),
+                clause_id=clause_id,
+                heading=heading,
+                # Self-contained: the preamble is what makes an exclusion say
+                # that it excludes, and what makes a section 5 cover say it
+                # applies only when the main claim is already covered.
+                text=f"{preamble}\n\n{text}".strip() if preamble else text,
+                block=block,
+                path=f"{section_num}. {section_title} > {clause_id} {heading}".strip(),
+                preamble=preamble,
             )
         )
-        # Emit individual sub-chunks for table rows that carry explicit sub-clause IDs,
-        # e.g. the 1.6.1–1.6.5 excess-type rows inside ### 1.6.  The parent chunk above
-        # still exists for general retrieval; these additions let the eval target them
-        # individually.
+
+    def flush() -> None:
+        if current_clause_id is None or not "\n".join(current_lines).strip():
+            return
+        section = _extract_section(current_clause_id)
+        blocks = _split_blocks(current_lines, _default_block(doc_type, section))
+        # The '#block' suffix disambiguates ONLY a clause that really split. A
+        # single-block clause keeps the id it has always had, so most ids are
+        # unchanged and the eval set's PDS:<clause_id> keys still resolve.
+        for block, text in blocks:
+            _emit(current_clause_id, current_heading, block, text, suffix=len(blocks) > 1)
+
+        # Sub-chunks for table rows carrying an explicit sub-clause ID, e.g. the
+        # 1.6.1-1.6.5 excess rows inside ### 1.6. The parent chunk still exists;
+        # these let retrieval and the eval target one row.
         for line in current_lines:
             m = _TABLE_SUB_CLAUSE_RE.match(line)
             if not m:
@@ -109,19 +203,12 @@ def parse_document(path: Path) -> list[ClauseChunk]:
             if not sub_id.startswith(current_clause_id + "."):
                 continue
             sub_heading = m.group(2).strip()
-            sub_body = m.group(3).strip()
-            chunks.append(
-                ClauseChunk(
-                    id=f"{doc_type}:{version}:{sub_id}",
-                    doc_type=doc_type,
-                    version=version,
-                    effective_from=effective_from,
-                    effective_to=effective_to,
-                    section=_extract_section(sub_id),
-                    clause_id=sub_id,
-                    heading=sub_heading,
-                    text=f"{sub_heading}: {sub_body}",
-                )
+            _emit(
+                sub_id,
+                sub_heading,
+                _default_block(doc_type, _extract_section(sub_id)),
+                f"{sub_heading}: {m.group(3).strip()}",
+                suffix=False,
             )
 
     for line in body_lines:
@@ -133,9 +220,12 @@ def parse_document(path: Path) -> list[ClauseChunk]:
             current_lines = []
             continue
 
-        # Section heading resets context but doesn't start a chunk
-        if _SECTION_RE.match(line):
+        section_match = _SECTION_RE.match(line)
+        if section_match:
             flush()
+            section_num = section_match.group(1).strip()
+            section_title = (section_match.group(2) or "").strip()
+            section_preamble = []
             current_clause_id = None
             current_heading = ""
             current_lines = []
@@ -143,6 +233,10 @@ def parse_document(path: Path) -> list[ClauseChunk]:
 
         if current_clause_id is not None:
             current_lines.append(line)
+        elif section_num:
+            # Text between a section heading and its first clause. THIS is the
+            # operative lead-in every clause in the section must inherit.
+            section_preamble.append(line)
 
     flush()
     return chunks

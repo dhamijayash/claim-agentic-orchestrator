@@ -271,5 +271,83 @@
       "dashcam_or_cctv": false,
       "photos_attached": true
     }
+  },
+  {
+    "claim_id": "CL-013",
+    "policy_number": "AFC-100001",
+    "reported_at": "2026-11-28T08:20:00+11:00",
+    "channel": "phone",
+    "claimant": {
+      "name": "Priya Nair",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "I was stopped at a red light on Illawarra Rd when a van ran into the back of me. The other driver apologised at the scene and said he was looking at his phone. Police attended and gave me an event number, my dashcam recorded the whole thing, and a woman waiting at the crossing left her details as a witness. He gave me his name, address, registration and his insurer.",
+    "fnol_fields": {
+      "loss_date": "2026-11-27",
+      "location": "Marrickville NSW 2204, Illawarra Rd at the Station St lights",
+      "driver_name": "Priya Nair",
+      "driver_licence_status": "full",
+      "police_report_number": "E-FAKE-8842",
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": true,
+      "other_party_details_provided": true,
+      "other_party_insurer": "Fictional Mutual Insurance Ltd",
+      "other_party_admitted_fault": true,
+      "witnesses": 1,
+      "dashcam_or_cctv": true,
+      "photos_attached": true
+    }
+  },
+  {
+    "claim_id": "CL-014",
+    "policy_number": "AFC-100005",
+    "reported_at": "2026-11-30T11:05:00+11:00",
+    "channel": "web_form",
+    "claimant": {
+      "name": "Aisha Rahman",
+      "relationship_to_policy": "policyholder"
+    },
+    "narrative": "I was stopped at the red light on Illawarra Rd when a van ran into the back of my car. My rear bumper is crushed and the tailgate is creased. The front of my car is untouched. The van's front bumper is pushed back and one of its headlight lenses is broken. I have drawn a sketch of how it happened and attached photos of both cars.",
+    "fnol_fields": {
+      "loss_date": "2026-11-27",
+      "location": "Marrickville NSW 2204, Illawarra Rd at the Station St lights",
+      "driver_name": "Aisha Rahman",
+      "driver_licence_status": "full",
+      "police_report_number": null,
+      "injuries": false,
+      "other_party_involved": true,
+      "other_party_at_fault": true,
+      "other_party_details_provided": true,
+      "witnesses": 0,
+      "dashcam_or_cctv": false,
+      "photos_attached": true,
+      "artefacts": [
+        {
+          "name": "accident_map.png",
+          "kind": "sketch",
+          "path": "data/synthetic/artefacts/CL-014/accident_map.png",
+          "caption": "Claimant's drawing of the vehicle positions and point of impact"
+        },
+        {
+          "name": "damage_rear.png",
+          "kind": "photo",
+          "path": "data/synthetic/artefacts/CL-014/damage_rear.png",
+          "caption": "Rear of the insured car"
+        },
+        {
+          "name": "damage_front.png",
+          "kind": "photo",
+          "path": "data/synthetic/artefacts/CL-014/damage_front.png",
+          "caption": "Front of the insured car"
+        },
+        {
+          "name": "damage_third_party.png",
+          "kind": "photo",
+          "path": "data/synthetic/artefacts/CL-014/damage_third_party.png",
+          "caption": "Front of the third party van"
+        }
+      ]
+    }
   }
 ]
