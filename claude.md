@@ -71,6 +71,65 @@ PDS + guidelines -> RAG store (chunked, embedded). Certificates + customers -> s
 ## Decision-rights matrix (v3.1) row labels
 1 FNOL | 2 caller verify | 3 policy lookup | 4 PDS version | 5a peril | 5b coverage match | 5c limits/excess | 5d exclusions | 5e driver check | 5f registration | 5g grounding | 6 liability | 7 fraud | 8 triage | 9 coverage decision (gate) | 10 reserve (gate) | 11 total loss | 12 payment (human only) | 13 comms draft | 14 decline letter | 15 recovery flag | 16 vulnerable customer.
 
+## Bringing it up (in this order)
+
+```powershell
+# 1. Postgres (pgvector). The corpus, the checkpoints AND the claim registry all live here.
+docker compose up -d
+docker compose exec postgres pg_isready -U agent_user -d claims_ai   # "accepting connections"
+
+# 2. Ollama must be RUNNING. Models load lazily on the first call.
+ollama list                      # expect qwen3:8b, nomic-embed-text, qwen2.5vl:7b
+
+# 3. Reviewer UI
+$env:PYTHONPATH="src"
+streamlit run src/reviewer_ui/app.py --server.fileWatcherType none
+```
+
+Then http://localhost:8501.
+
+`--server.fileWatcherType none` IS NOT OPTIONAL. Streamlit's hot reload
+re-imports modules while `@st.cache_resource` keeps the old objects alive, so
+two copies of the Pydantic classes exist and you get a `ValidationError` saying
+something "should be a valid instance of X" about something that IS an X.
+
+### First time only, or after a corpus change
+```powershell
+uv sync
+copy .env.example .env           # then check DATABASE_URL matches docker-compose.yml
+ollama pull qwen3:8b             # ~11 GB for all three; qwen2.5vl is only for CL-014
+ollama pull nomic-embed-text
+ollama pull qwen2.5vl:7b
+
+$env:PYTHONPATH="src"
+python src/claims_agent/vector_store.py data/synthetic --rebuild   # 294 chunks, 1-3 min
+python src/claims_agent/bm25_store.py                              # REQUIRED on a fresh clone
+```
+`data/bm25_index.json` is gitignored, so a fresh clone has NO lexical arm until
+`bm25_store.py` runs. Nothing warns you; retrieval just gets quietly worse.
+
+### Verify before trusting a run
+```powershell
+$env:PYTHONPATH="src"; python src/claims_agent/llm.py    # model gateway smoke test
+python evals/check_eval_set.py                            # corpus vs eval set
+pytest tests/ -m "not realmodel" --ignore=tests/test_smoke.py   # 310 passed
+```
+
+### Shutting down
+```powershell
+# Ctrl+C Streamlit, then:
+ollama stop qwen3:8b; ollama stop nomic-embed-text
+docker compose down              # keeps the volume: corpus and claim state survive
+docker compose down -v           # DESTROYS the volume: corpus, checkpoints, registry
+```
+
+ENV NAMES ARE EASY TO GET WRONG, and two were wrong until 2026-12-03. The code
+reads `MODEL_NAME`, `VISION_MODEL_NAME` and `EMBED_MODEL`; a `.env` setting
+`OLLAMA_CHAT_MODEL` or `OLLAMA_EMBED_MODEL` is READ BY NOTHING and the defaults
+silently apply. Every model id needs the LiteLLM provider prefix
+(`ollama/qwen3:8b`, not `qwen3:8b`). LiteLLM reads `OLLAMA_API_BASE`, not
+`OLLAMA_BASE_URL`. `.env.example` is the canonical list.
+
 ## Commands (PowerShell, repo root)
 ```powershell
 docker compose up -d                                              # Postgres

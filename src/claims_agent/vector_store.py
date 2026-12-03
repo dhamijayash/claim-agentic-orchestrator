@@ -15,7 +15,7 @@ load_dotenv()
 
 _DSN = os.getenv(
     "DATABASE_URL",
-    "postgresql://agent_user:agent_pass@localhost:5432/claims_ai",
+    "postgresql://agent_user:agent_password@localhost:5432/claims_ai",
 )
 _EMBED_MODEL = os.getenv("EMBED_MODEL", "ollama/nomic-embed-text")
 _TABLE = "clause_chunks"

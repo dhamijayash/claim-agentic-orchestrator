@@ -23,7 +23,7 @@ load_dotenv()
 
 _DSN = os.getenv(
     "DATABASE_URL",
-    "postgresql://agent_user:agent_pass@localhost:5432/claims_ai",
+    "postgresql://agent_user:agent_password@localhost:5432/claims_ai",
 )
 
 REGISTRY_TABLE = "claim_threads"
