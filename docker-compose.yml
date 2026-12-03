@@ -3,7 +3,7 @@ services:
     image: pgvector/pgvector:pg16
     environment:
       POSTGRES_USER: agent_user
-      POSTGRES_PASSWORD: agent_password
+      POSTGRES_PASSWORD: xxxxxx
       POSTGRES_DB: claims_ai
     ports:
       - "5432:5432"
