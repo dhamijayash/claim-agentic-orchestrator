@@ -4,7 +4,7 @@ An agentic insurance-claims assistant for **Australian personal car insurance**,
 **Domain RAG + tool calling + human-in-the-loop (HITL) approval gates**, orchestrated with
 **LangGraph** and running entirely on local open models.
 
-The insurer (**AAMIFAKE**), the product disclosure statement (PDS), the claims handling
+The insurer (**MADEUP**), the product disclosure statement (PDS), the claims handling
 guidelines, the policies, the customers and all 14 claims are **synthetic**. No real PII is
 used anywhere in this repository.
 
@@ -793,7 +793,7 @@ Issues and pull requests are welcome. Before opening one:
 
 This is a **research and demonstration project**. It is not a product, not financial or
 insurance advice, and not fit for making decisions about a real claim or a real customer.
-AAMIFAKE is a fictional insurer; the PDS, guidelines, policies, customers, claims and artefacts
+MADEUP is a fictional insurer; the PDS, guidelines, policies, customers, claims and artefacts
 are synthetic. Nothing here reproduces any real insurer's policy wording or internal procedure.
 
 ## License
