@@ -21,3 +21,6 @@ data/bm25_index.json
 # evals/claims_expected.json still reference clause ids inside them.
 data/synthetic/policy_forms/
 data/synthetic/guidelines/
+
+# Editor settings
+.vscode/
